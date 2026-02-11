@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VASTRAVIBE | Haute Couture</title>
+    <style>
+        /* RIGID NON-RESPONSIVE BASE */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            font-family: 'Times New Roman', serif;
+            color: #1a1a1a;
+            min-width: 1280px;
+        }
+
+        /* LOW-TONE WATERMARK BACKGROUND */
+        .watermark-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.02;
+        }
+
+        .watermark-text {
+            font-size: 200px;
+            font-weight: 900;
+            transform: rotate(-20deg);
+            margin-top: 150px;
+            white-space: nowrap;
+        }
+
+        /* NAVIGATION ARCHITECTURE */
+        #top-util {
+            width: 1280px;
+            margin: 0 auto;
+            height: 40px;
+            display: table;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .util-left { display: table-cell; vertical-align: middle; padding-left: 40px; width: 150px; }
+        .util-right { display: table-cell; vertical-align: middle; text-align: right; padding-right: 40px; }
+        
+        .link-text {
+            text-decoration: none;
+            color: #888;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-left: 20px;
+            text-transform: uppercase;
+        }
+
+        #main-branding {
+            width: 1280px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .brand-logo {
+            font-size: 60px;
+            letter-spacing: 18px;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        .search-row {
+            text-align: center;
+            padding-bottom: 30px;
+        }
+
+        .search-line {
+            width: 400px;
+            border: none;
+            border-bottom: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+            font-style: italic;
+            outline: none;
+        }
+
+        /* PRIMARY GENDER NAV */
+        #nav-main {
+            width: 1280px;
+            margin: 0 auto;
+            text-align: center;
+            border-top: 1px solid #000;
+            border-bottom: 1px solid #000;
+            padding: 12px 0;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #000;
+            margin: 0 35px;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        /* STYLE CATEGORIES (Western, Ethnic, Fusion) */
+        #style-categories {
+            width: 1100px;
+            margin: 50px auto;
+            text-align: center;
+        }
+
+        .style-card {
+            display: inline-block;
+            width: 300px;
+            margin: 0 25px;
+            text-align: center;
+        }
+
+        .style-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin: 0 auto 15px auto;
+            background-size: cover;
+            background-position: center;
+            border: 1px solid #eee;
+            transition: 0.4s;
+        }
+
+        .style-circle:hover { transform: scale(1.05); border-color: #000; }
+
+        .style-label {
+            font-size: 14px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        /* OFFERS ZONE */
+        #hero-promo {
+            width: 1200px;
+            margin: 20px auto;
+            height: 450px;
+            background: url('https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=1200') center;
+            background-size: cover;
+            position: relative;
+        }
+
+        .promo-overlay {
+            position: absolute;
+            left: 50px;
+            bottom: 50px;
+            background: #fff;
+            padding: 30px;
+            border: 1px solid #000;
+        }
+
+        /* BRANDS SHOWCASE */
+        .brand-logos {
+            width: 1200px;
+            margin: 60px auto;
+            text-align: center;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            padding: 30px 0;
+        }
+
+        .brand-item {
+            display: inline-block;
+            margin: 0 40px;
+            font-size: 20px;
+            color: #ccc;
+            letter-spacing: 5px;
+        }
+
+        /* SECTIONS & COLLECTIONS */
+        .content-container {
+            width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-tag {
+            text-align: center;
+            font-size: 11px;
+            letter-spacing: 6px;
+            color: #999;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        .card-row { margin-bottom: 80px; }
+
+        .product-card {
+            width: 370px;
+            float: left;
+            margin-right: 45px;
+        }
+
+        .product-card:last-child { margin-right: 0; }
+
+        .product-card img {
+            width: 370px;
+            height: 520px;
+            object-fit: cover;
+        }
+
+        .product-info { padding: 15px 0; }
+        .prod-cat { font-size: 9px; letter-spacing: 2px; color: #aaa; text-transform: uppercase; }
+        .prod-name { font-size: 16px; margin-top: 5px; letter-spacing: 1px; }
+
+        .clearfix::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 80px 0;
+            text-align: center;
+            margin-top: 100px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="watermark-bg">
+        <div class="watermark-text">VASTRAVIBE VASTRAVIBE</div>
+        <div class="watermark-text" style="margin-left: 250px;">VASTRAVIBE VASTRAVIBE</div>
+        <div class="watermark-text">VASTRAVIBE VASTRAVIBE</div>
+    </div>
+
+    <div id="top-util">
+        <div class="util-left">
+            <a href="#" class="link-text">⚙ Settings</a>
+        </div>
+        <div class="util-right">
+            <a href="#" class="link-text">Profile</a>
+            <a href="#" class="link-text">Favourites</a>
+            <a href="#" class="link-text">Cart (0)</a>
+            <a href="#" class="link-text">Notifications</a>
+        </div>
+    </div>
+
+    <div id="main-branding">
+        <h1 class="brand-logo">VASTRAVIBE</h1>
+    </div>
+    <div class="search-row">
+        <input type="text" class="search-line" placeholder="Search curated styles...">
+    </div>
+
+    <div id="nav-main">
+        <a href="#" class="nav-link">Men</a>
+        <a href="#" class="nav-link">Women</a>
+        <a href="#" class="nav-link">Children</a>
+        <a href="#" class="nav-link">Unisex</a>
+    </div>
+
+    <div id="style-categories">
+        <div class="style-card">
+            <div class="style-circle" style="background-image: url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=300');"></div>
+            <div class="style-label">Western</div>
+        </div>
+        <div class="style-card">
+            <div class="style-circle" style="background-image: url('https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?q=80&w=300');"></div>
+            <div class="style-label">Ethnic</div>
+        </div>
+        <div class="style-card">
+            <div class="style-circle" style="background-image: url('https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=300');"></div>
+            <div class="style-label">Fusion</div>
+        </div>
+    </div>
+
+    <div id="hero-promo">
+        <div class="promo-overlay">
+            <p style="font-size: 10px; letter-spacing: 4px; margin:0;">LIMITED TIME</p>
+            <h2 style="font-size: 28px; font-weight: 400; margin:10px 0;">The Editorial Sale</h2>
+            <p style="font-size: 13px; color: #666;">Up to 50% Off on Global Brands</p>
+        </div>
+    </div>
+
+    <div class="brand-logos">
+        <span class="brand-item">H&M</span>
+        <span class="brand-item">NIKE</span>
+        <span class="brand-item">HRX</span>
+        <span class="brand-item">ZARA</span>
+        <span class="brand-item">ADIDAS</span>
+    </div>
+
+    <div class="content-container">
+        <div class="section-tag">— Most Viewed Sections —</div>
+        <div class="card-row clearfix">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=400">
+                <div class="product-info">
+                    <div class="prod-cat">Western</div>
+                    <div class="prod-name">Power Tailoring</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?q=80&w=400">
+                <div class="product-info">
+                    <div class="prod-cat">Ethnic</div>
+                    <div class="prod-name">The Heritage Suit</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1529139513402-f20a911145e6?q=80&w=400">
+                <div class="product-info">
+                    <div class="prod-cat">Fusion</div>
+                    <div class="prod-name">Modern Drape</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-container">
+        <div class="section-tag">— Curated Collections —</div>
+        <div class="card-row clearfix">
+            <div class="product-card" style="width: 585px;">
+                <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=600" style="width: 585px; height: 400px;">
+                <div class="product-info">
+                    <div class="prod-cat">Collection</div>
+                    <div class="prod-name">Monochrome Summer</div>
+                </div>
+            </div>
+            <div class="product-card" style="width: 585px; margin-right:0;">
+                <img src="https://images.unsplash.com/photo-1445205170230-053b830c6039?q=80&w=600" style="width: 585px; height: 400px;">
+                <div class="product-info">
+                    <div class="prod-cat">Collection</div>
+                    <div class="prod-name">The Minimalist Vibe</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p style="letter-spacing: 12px; font-size: 22px; margin-bottom: 5px;">VASTRAVIBE</p>
+        <p style="font-size: 11px; color: #555; letter-spacing: 2px;">LUXURY FASHION | EST 2026</p>
+    </footer>
+
+</body>
+</html>
